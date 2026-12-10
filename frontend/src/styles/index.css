@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+    background-image:
+      radial-gradient(55rem 38rem at 88% -12%, rgba(154, 219, 198, 0.24), transparent 62%),
+      radial-gradient(48rem 32rem at -8% 18%, rgba(201, 138, 46, 0.08), transparent 58%);
+    background-repeat: no-repeat;
+  }
+
+  ::selection {
+    @apply bg-mint text-ink;
+  }
+
+  :focus-visible {
+    outline: none;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-teal-dark;
+  }
+
+  .card {
+    @apply rounded-2xl border border-ink/10 bg-white/80 shadow-soft backdrop-blur-sm;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-200 focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply bg-ink text-cream shadow-soft hover:bg-ink-700 hover:shadow-lift focus-visible:ring-ink/15 active:translate-y-px;
+  }
+
+  .btn-accent {
+    @apply bg-teal text-white shadow-soft hover:bg-teal-dark hover:shadow-lift focus-visible:ring-teal/25 active:translate-y-px;
+  }
+
+  .btn-ghost {
+    @apply border border-ink/15 bg-white/60 text-ink hover:border-ink/30 hover:bg-white focus-visible:ring-ink/10;
+  }
+
+  .field-label {
+    @apply text-sm font-medium text-ink;
+  }
+
+  .field-hint {
+    @apply font-mono text-[10px] uppercase tracking-[0.12em] text-ink/35;
+  }
+
+  .field-error {
+    @apply mt-1.5 text-xs font-medium text-rose;
+  }
+
+  .input-base {
+    @apply w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-[15px] text-ink shadow-sm outline-none transition placeholder:text-ink/30 focus:border-teal focus:ring-4 focus:ring-teal/10;
+  }
+
+  .code-window {
+    @apply overflow-hidden rounded-2xl border border-white/10 bg-ink-900 text-cream shadow-lift;
+  }
+}
+
+/* Decorative technical grid used behind the hero and predictor page. */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(11, 36, 34, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 36, 34, 0.06) 1px, transparent 1px);
+  background-size: 46px 46px;
+}
+
+.mask-fade {
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 76%);
+  mask-image: radial-gradient(ellipse at center, #000 20%, transparent 76%);
+}
+
+/* Range inputs: filled track is supplied inline, thumb is styled here. */
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid #0e7c6b;
+  box-shadow: 0 2px 8px rgba(11, 36, 34, 0.22);
+  transition: transform 0.15s ease;
+}
+
+.slider::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+}
+
+.slider::-moz-range-thumb {
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid #0e7c6b;
+  box-shadow: 0 2px 8px rgba(11, 36, 34, 0.22);
+  transition: transform 0.15s ease;
+}
+
+.slider:focus-visible {
+  box-shadow: 0 0 0 4px rgba(14, 124, 107, 0.15);
+}
+
+.slider:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Thin scrollbar for the sample JSON block. */
+.code-window pre::-webkit-scrollbar {
+  height: 8px;
+}
+
+.code-window pre::-webkit-scrollbar-thumb {
+  background: rgba(154, 219, 198, 0.25);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
