@@ -9,6 +9,15 @@ export const API_BASE_URL = configuredBase
   ? configuredBase.replace(/\/+$/, '')
   : '/api'
 
+// A production build without VITE_API_BASE_URL would call /api/predict on the
+// static host, which has no proxy. Warn instead of failing silently.
+if (import.meta.env.PROD && API_BASE_URL === '/api') {
+  console.warn(
+    '[MindMetric] VITE_API_BASE_URL is not set. Requests will go to /api/predict on this origin. ' +
+      'Set VITE_API_BASE_URL to your backend origin and rebuild, or configure a /api rewrite.',
+  )
+}
+
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
   timeout: 30000,
@@ -44,7 +53,7 @@ export function getApiErrorMessage(error) {
     }
 
     if (!error.response) {
-      return 'Could not reach the prediction service. Make sure the FastAPI backend is running on http://127.0.0.1:8000.'
+      return 'Could not reach the prediction service. Check your connection, then try again.'
     }
 
     const { status, data } = error.response

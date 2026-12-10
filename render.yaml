@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: mental-health-api
+    runtime: python
+    plan: free
+    region: oregon
+    branch: main
+    # main.py, the pickle, and requirements.txt all live in backend/
+    rootDir: backend
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    # The model is loaded with a relative path, so the process must run in backend/
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.7
+      - key: CORS_ALLOW_CREDENTIALS
+        value: "false"
+      # Set this in the Render dashboard (or here) to your deployed frontend origin(s).
+      - key: ALLOWED_ORIGINS
+        sync: false

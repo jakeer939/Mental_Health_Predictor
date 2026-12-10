@@ -323,20 +323,66 @@ CORS is added by a single `app.add_middleware(CORSMiddleware, ...)` call in
 
 ### Frontend — `frontend/.env`
 
-`frontend/.env.example` documents the optional variable:
+| File | Tracked in Git | Purpose |
+| --- | --- | --- |
+| `frontend/.env.example` | yes | Template with placeholders and notes |
+| `frontend/.env` | **no** (gitignored) | Production backend origin (Render) |
+| `frontend/.env.development` | **no** (gitignored) | Empty value, so local dev uses the proxy |
+
+`frontend/.env`:
 
 ```env
-VITE_API_BASE_URL=https://your-backend.example.com
+VITE_API_BASE_URL=https://mental-health-predictor-1-ors2.onrender.com
 ```
 
-- **Local development / preview:** leave it unset. `/api` is proxied to
-  `http://127.0.0.1:8000` by `vite.config.js`.
-- **Backend on a different port locally:** change the proxy target in
-  `vite.config.js` (this is frontend configuration, not an API change).
-- **Separate hosted frontend and backend:** set
-  `VITE_API_BASE_URL=https://your-api-host` at build time and add the frontend
-  origin to `ALLOWED_ORIGINS`. Requests are then cross-origin and handled by
-  the middleware above.
+`frontend/.env.development`:
+
+```env
+VITE_API_BASE_URL=
+```
+
+Vite loads `.env` for every mode, then the mode-specific file on top.
+`.env.development` therefore wins during `npm run dev`, and an empty value
+falls back to `/api`, which is proxied to `http://127.0.0.1:8000`. The
+production build (`npm run build`, `npm run preview`) uses `.env` and calls the
+Render backend directly.
+
+- Only variables prefixed with `VITE_` are exposed to the browser. A plain
+  `API_URL` would be ignored by Vite, which is why the name is
+  `VITE_API_BASE_URL`.
+- **This value is not a secret.** Vite inlines it into the public JS bundle at
+  build time. Gitignoring `.env` keeps the URL out of the repository, but it
+  remains visible in the browser's network tab. Never put credentials in a
+  `VITE_*` variable.
+- A production build with no `VITE_API_BASE_URL` logs a console warning, because
+  the static host has no `/api` proxy.
+
+---
+
+## 6a. Deployment
+
+### Backend — Render
+
+`render.yaml` at the repo root describes the service (Python runtime, root
+directory `backend`, `uvicorn` start command). Create it under
+**New → Blueprint**, or configure a Web Service manually with those same
+values. Set `ALLOWED_ORIGINS` to the frontend's deployed origin.
+
+### Frontend — Vercel
+
+1. **New Project** → import the GitHub repo.
+2. **Root Directory:** `frontend` (the repo root has no `package.json`).
+3. Framework preset: **Vite** · Build: `npm run build` · Output: `dist`.
+4. **Environment Variable** (Production + Preview):
+   `VITE_API_BASE_URL = https://mental-health-predictor-1-ors2.onrender.com`
+   This is required on the host because `.env` is gitignored and never
+   uploaded.
+5. Deploy, then copy the resulting `https://<project>.vercel.app` origin into
+   the backend's `ALLOWED_ORIGINS` and redeploy/restart the Render service.
+
+`frontend/vercel.json` adds an SPA rewrite so refreshing `/predict` serves
+`index.html` instead of a 404. Netlify/Cloudflare Pages equivalents are a
+`/* → /index.html` 200 rewrite plus the same build settings.
 
 ---
 

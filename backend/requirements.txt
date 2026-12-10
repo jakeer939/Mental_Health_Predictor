@@ -7,4 +7,3 @@ scikit-learn==1.10.0
 numpy==2.5.5
 python-dotenv==1.2.4
 pydantic
-matplotlib

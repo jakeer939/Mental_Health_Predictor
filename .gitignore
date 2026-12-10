@@ -16,6 +16,11 @@ npm-debug.log*
 .env.*
 !.env.example
 
+# Frontend env files: .env, .env.local, .env.production, ...
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
 # Jupyter
 .ipynb_checkpoints/
 
