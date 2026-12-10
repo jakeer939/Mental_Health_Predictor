@@ -24,7 +24,7 @@ app = FastAPI()
 DEFAULT_ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
-    "https://mental-health-predictor-754s32xbu-jakeer4.vercel.app"
+    "https://mental-health-predictor-x48e.vercel.app"
 ]
 
 allowed_origins = [
@@ -36,19 +36,14 @@ allowed_origins = [
     if origin.strip()
 ]
 
+from fastapi.middleware.cors import CORSMiddleware
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins,
-    allow_credentials=os.getenv("CORS_ALLOW_CREDENTIALS", "false").strip().lower()
-    in ("1", "true", "yes", "on"),
-    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allow_headers=[
-        "Authorization",
-        "Content-Type",
-        "Accept",
-        "Origin",
-        "X-Requested-With",
-    ],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 class PredictionResponse(BaseModel):
