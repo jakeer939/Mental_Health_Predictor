@@ -24,11 +24,15 @@ app = FastAPI()
 DEFAULT_ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
-    "https://mental-health-predictor-754s32xbu-jakeer4.vercel.app/predict"
+    "https://mental-health-predictor-754s32xbu-jakeer4.vercel.app"
 ]
+
 allowed_origins = [
     origin.strip().rstrip("/")
-    for origin in os.getenv("ALLOWED_ORIGINS", ",".join(DEFAULT_ALLOWED_ORIGINS)).split(",")
+    for origin in os.getenv(
+        "ALLOWED_ORIGINS",
+        ",".join(DEFAULT_ALLOWED_ORIGINS)
+    ).split(",")
     if origin.strip()
 ]
 
