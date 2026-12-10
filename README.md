@@ -10,6 +10,12 @@ form, and talks to the **existing, unmodified** `POST /predict` endpoint.
 
 ---
 
+## Live Deployment
+
+- Frontend: https://mental-health-predictor-x48e.vercel.app
+- Backend API: https://mental-health-predictor-1-ors2.onrender.com
+- API Documentation: https://mental-health-predictor-1-ors2.onrender.com/docs
+
 ## 1. Project structure
 
 ```text
